@@ -95,18 +95,20 @@ const ItemDetail = () => {
   if (!item) return null;
 
   const images = item.images || [];
+  // Match PublicLayout's bg-slate-950 for guests and AdminLayout for staff/admins;
+  // only authenticated customers sit inside CustomerLayout's bg-[#EBE8E1].
+  const usesSlateBg = canManage || !isAuthenticated;
 
   return (
-    <div className={`min-h-screen ${canManage ? 'bg-slate-950' : 'bg-[#EBE8E1]'} text-slate-100 relative overflow-hidden pb-10`}>
+    <div className={`min-h-screen ${usesSlateBg ? 'bg-slate-950' : 'bg-[#EBE8E1]'} text-slate-100 relative overflow-hidden pb-10`}>
 
       {/* Background Ambience */}
-      {canManage && (
+      {usesSlateBg && (
         <div className="fixed top-0 left-0 w-full h-[50vh] bg-gradient-to-b from-primary-900/20 to-transparent pointer-events-none" />
       )}
-      <div className="fixed bottom-0 left-0 w-full h-[30vh] bg-gradient-to-t from-slate-900/80 to-transparent pointer-events-none" />
 
       {/* Glow Orbs */}
-      {canManage ? (
+      {usesSlateBg ? (
         <>
           <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-primary-500/10 blur-[120px] rounded-full pointer-events-none" />
           <div className="absolute top-[20%] right-[-10%] w-[40%] h-[40%] bg-emerald-500/10 blur-[100px] rounded-full pointer-events-none" />
@@ -300,7 +302,8 @@ const ItemDetail = () => {
         </div>
       </div>
       
-      {/* Footer Wrapper */}
+      {/* Footer Wrapper (only when authenticated — PublicLayout renders its own for guests) */}
+      {isAuthenticated && (
       <div className="w-full px-2 sm:px-4 lg:px-6 max-w-[1600px] mx-auto">
         <footer className="border-t border-slate-300/20 pt-8 sm:pt-12 pb-6 sm:pb-8 mt-10 sm:mt-16 relative z-10">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-10 mb-8 sm:mb-10">
@@ -378,6 +381,7 @@ const ItemDetail = () => {
           </div>
         </footer>
       </div>
+      )}
 
       {/* Booking Modal */}
       {bookingTarget && (

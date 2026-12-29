@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Package, LogOut, Menu, ShoppingCart } from 'lucide-react';
+import { LogOut, Menu, ShoppingCart } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
+import BrandLogo from '../ui/BrandLogo';
 
 const CustomerHeader = ({ title, setMobileOpen }) => {
   const { user, logout } = useAuth();
@@ -21,11 +22,9 @@ const CustomerHeader = ({ title, setMobileOpen }) => {
           </button>
 
           {/* Brand icon */}
-          <div className="hidden md:flex p-1.5 rounded-lg bg-orange-500 border border-orange-500">
-            <Package className="h-4 w-4 text-white" />
-          </div>
+          <BrandLogo className="hidden md:block h-9 w-9 shrink-0 shadow-sm" />
 
-          <span className="font-bold text-white hidden sm:block text-[14px]">RentAll Platform</span>
+          <span className="font-bold text-white hidden sm:block text-[20px] tracking-tight">RentAll Platform</span>
 
           <span className="hidden sm:inline-flex items-center justify-center px-2 py-[3px] rounded bg-black/20 text-[10px] font-bold text-white/90 tracking-wide uppercase">
             Customer

@@ -5,6 +5,7 @@ import {
   ArrowLeft, Printer, CheckCircle, Clock, AlertCircle, 
   XCircle, Receipt, User, Package, IndianRupee, FileText, MapPin
 } from 'lucide-react';
+import BrandLogo from '../../components/ui/BrandLogo';
 import Spinner from '../../components/ui/Spinner';
 import { fetchInvoice } from '../../services/paymentService';
 import { useAuth } from '../../context/AuthContext';
@@ -114,7 +115,10 @@ const InvoicePage = () => {
                 </div>
               </div>
               <div className="sm:text-right">
-                <h2 className="text-lg sm:text-xl font-bold text-slate-100 tracking-tight print:text-slate-900">RentAll Platform</h2>
+                <div className="flex items-center sm:justify-end gap-2">
+                  <BrandLogo className="h-6 w-6 shrink-0" />
+                  <h2 className="text-lg sm:text-xl font-bold text-slate-100 tracking-tight print:text-slate-900">RentAll Platform</h2>
+                </div>
                 <p className="text-slate-400 text-xs sm:text-sm print:text-slate-600 font-medium">Premium Rental Services</p>
                 <div className="mt-3 flex sm:justify-end">
                   <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] sm:text-xs font-bold uppercase tracking-wider border ${statusCfg.cls} print:border-2 print:shadow-none`}>

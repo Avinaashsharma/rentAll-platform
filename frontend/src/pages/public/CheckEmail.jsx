@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
-import { Mail, RefreshCw, ArrowRight, Wrench } from 'lucide-react';
+import { Mail, RefreshCw, ArrowRight } from 'lucide-react';
 import { resendVerification } from '../../services/authService';
+import BrandLogo from '../../components/ui/BrandLogo';
 import Button from '../../components/ui/Button';
 import Spinner from '../../components/ui/Spinner';
 
@@ -43,9 +44,7 @@ const CheckEmail = () => {
 
         {/* Logo mark */}
         <div className="flex flex-col items-center mb-8">
-          <div className="p-3 rounded-xl bg-primary-600/10 border border-primary-800/50 mb-4">
-            <Wrench className="h-7 w-7 text-primary-400" />
-          </div>
+          <BrandLogo className="h-12 w-12 rounded-xl shadow-lg shadow-orange-500/20 mb-4" />
         </div>
 
         {/* Card */}

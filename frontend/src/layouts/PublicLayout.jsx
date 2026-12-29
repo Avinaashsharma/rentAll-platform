@@ -1,7 +1,8 @@
 import React from 'react';
 import { Outlet, Link, useNavigate } from 'react-router-dom';
-import { Wrench, LogOut, LayoutDashboard, ArrowRight } from 'lucide-react';
+import { LogOut, LayoutDashboard, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import BrandLogo from '../components/ui/BrandLogo';
 import Button from '../components/ui/Button';
 import ScrollRestoration from '../components/layout/ScrollRestoration';
 
@@ -23,9 +24,9 @@ const PublicLayout = () => {
         <div className="w-full px-2 sm:px-8 lg:px-12 xl:px-16 h-16 flex items-center justify-between gap-1">
           <Link
             to="/"
-            className="flex items-center gap-1 sm:gap-2 font-bold text-[13px] sm:text-xl text-slate-100 hover:text-primary-400 transition-colors shrink-0"
+            className="flex items-center gap-1.5 sm:gap-3 font-bold text-[15px] sm:text-[28px] tracking-tight text-slate-100 hover:text-primary-400 transition-colors shrink-0"
           >
-            <Wrench className="h-4 w-4 sm:h-6 sm:w-6 text-accent-500 shrink-0" />
+            <BrandLogo className="h-7 w-7 sm:h-10 sm:w-10 shrink-0" />
             <span className="shrink-0 whitespace-nowrap">RentAll Platform</span>
           </Link>
 
@@ -61,7 +62,7 @@ const PublicLayout = () => {
                 <Link to="/register" className="shrink-0">
                   <button className="group relative flex items-center shrink-0 flex-nowrap gap-1 sm:gap-2 px-2 py-2.5 sm:px-4 sm:py-2 rounded-lg bg-orange-500 hover:bg-orange-600 active:scale-95 hover:-translate-y-0.5 text-white text-xs sm:text-sm font-bold tracking-wide shadow-md hover:shadow-xl hover:shadow-orange-500/40 transition-all duration-200 overflow-hidden">
                     {/* Continuous looping shine */}
-                    <span className="absolute inset-0 w-[40%] h-full bg-gradient-to-r from-transparent via-white/30 to-transparent animate-btn-shine pointer-events-none" />
+                    <span className="absolute inset-0 w-[40%] h-full bg-linear-to-r from-transparent via-white/30 to-transparent animate-btn-shine pointer-events-none" />
                     <span className="relative z-10 flex items-center shrink-0 flex-nowrap gap-1 sm:gap-2">
                       <span className="whitespace-nowrap">Get&nbsp;Started</span>
                       <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 group-hover:translate-x-1 group-hover:scale-110 transition-all duration-300 ease-out" />
@@ -82,16 +83,16 @@ const PublicLayout = () => {
 
       {/* ── Footer Wrapper (Matches Customer Dashboard) ── */}
       <div className="w-full px-2 sm:px-4 lg:px-6 max-w-[1600px] mx-auto">
-        <footer className="border-t border-slate-300/20 pt-4 sm:pt-6 pb-3 sm:pb-4 mt-[25px] sm:mt-16">
+        <footer className="border-t border-slate-300/20 pt-4 sm:pt-6 pb-3 sm:pb-4 mt-6.25 sm:mt-16">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-4 sm:mb-5">
             <div className="flex items-center gap-1.5 sm:gap-2">
-              <Wrench className="h-4 w-4 text-accent-500" />
+              <BrandLogo className="h-5 w-5 shrink-0" />
               <span className="font-black text-slate-400 text-sm sm:text-lg tracking-tight">Rental Management Platform</span>
             </div>
           </div>
           <div className="border-t border-slate-300/20 pt-4 sm:pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 text-[10px] sm:text-xs text-slate-600 text-center sm:text-left">
-            <span>&copy; {new Date().getFullYear()} Rental Management Platform. Built with MERN stack.</span>
-            <span className="flex items-center justify-center gap-1">Built with <span className="text-orange-500">♥</span> for professionals</span>
+            <span>&copy; {new Date().getFullYear()} Rental Management Platform.</span>
+           
           </div>
         </footer>
       </div>

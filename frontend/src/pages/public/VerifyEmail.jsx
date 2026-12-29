@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
-import { CheckCircle, XCircle, Loader2, Wrench, RefreshCw } from 'lucide-react';
+import { CheckCircle, XCircle, Loader2, RefreshCw } from 'lucide-react';
 import { verifyEmail, resendVerification } from '../../services/authService';
+import BrandLogo from '../../components/ui/BrandLogo';
 import Button from '../../components/ui/Button';
 import Spinner from '../../components/ui/Spinner';
 
@@ -104,9 +105,7 @@ const VerifyEmail = () => {
       <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-md">
           <div className="flex flex-col items-center mb-8">
-            <div className="p-3 rounded-xl bg-primary-600/10 border border-primary-800/50 mb-4">
-              <Wrench className="h-7 w-7 text-primary-400" />
-            </div>
+            <BrandLogo className="h-12 w-12 rounded-xl shadow-lg shadow-orange-500/20 mb-4" />
           </div>
 
           <div className="bg-slate-900/80 backdrop-blur-sm border border-slate-800 rounded-2xl p-8 shadow-xl shadow-black/30 text-center">
@@ -138,9 +137,7 @@ const VerifyEmail = () => {
     <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
         <div className="flex flex-col items-center mb-8">
-          <div className="p-3 rounded-xl bg-primary-600/10 border border-primary-800/50 mb-4">
-            <Wrench className="h-7 w-7 text-primary-400" />
-          </div>
+          <BrandLogo className="h-12 w-12 rounded-xl shadow-lg shadow-orange-500/20 mb-4" />
         </div>
 
         <div className="bg-slate-900/80 backdrop-blur-sm border border-slate-800 rounded-2xl p-4 sm:p-8 shadow-xl shadow-black/30 text-center overflow-hidden">

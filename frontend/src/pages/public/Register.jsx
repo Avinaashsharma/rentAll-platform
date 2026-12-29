@@ -3,8 +3,9 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Link, useNavigate } from 'react-router-dom';
-import { Wrench, AlertCircle } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 import { registerUser } from '../../services/authService';
+import BrandLogo from '../../components/ui/BrandLogo';
 import Input from '../../components/ui/Input';
 import Button from '../../components/ui/Button';
 
@@ -64,9 +65,8 @@ const Register = () => {
           <div className="absolute top-0 w-full h-full bg-orange-500/10 blur-[50px] -z-10 rounded-full"></div>
 
           {/* Logo Container */}
-          <div className="animate-hero-enter relative p-4 rounded-2xl bg-slate-900/50 border border-slate-700/50 shadow-xl mb-6 group hover:border-orange-500/50 transition-colors duration-500">
-            <div className="absolute inset-0 bg-gradient-to-br from-orange-500/20 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            <Wrench className="h-8 w-8 text-orange-400 drop-shadow-[0_0_10px_rgba(249,115,22,0.8)] relative z-10" />
+          <div className="animate-hero-enter relative mb-6 group">
+            <BrandLogo className="h-14 w-14 rounded-2xl shadow-xl shadow-orange-500/25 relative z-10 transition-transform duration-300 group-hover:scale-105" />
           </div>
 
           {/* Main Title */}

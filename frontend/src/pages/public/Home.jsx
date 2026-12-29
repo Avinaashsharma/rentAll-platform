@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Calendar, Zap, ArrowRight, Package, TrendingUp, Users, Search } from 'lucide-react';
 import { motion } from 'framer-motion';
+import BrandLogo from '../../components/ui/BrandLogo';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30, scale: 0.98 },
@@ -134,7 +135,7 @@ const Home = () => {
               to="/catalog"
               className="group flex items-center justify-center shrink-0 flex-nowrap gap-1.5 sm:gap-2.5 px-3 py-3 sm:px-8 sm:py-3.5 rounded-xl bg-white/5 hover:bg-orange-500/10 text-slate-300 hover:text-orange-500 font-semibold text-[13px] sm:text-base backdrop-blur-md border border-white/5 hover:border-orange-500/30 transition-all duration-300 hover:-translate-y-0.5 shadow-lg shadow-black/20"
             >
-              <Search className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+              <Search className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 animate-cart-bounce" />
               <span className="whitespace-nowrap">Explore&nbsp;Items</span>
             </Link>
 
@@ -179,6 +180,7 @@ const Home = () => {
           >
             <div className="flex items-center justify-center gap-2 sm:gap-4 mb-5">
               <div className="h-px w-6 sm:w-12 bg-gradient-to-r from-transparent to-orange-500/60"></div>
+              <BrandLogo className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 shadow-sm" />
               <span className="text-[10px] sm:text-sm font-bold uppercase tracking-widest sm:tracking-[0.25em] bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-amber-500 whitespace-nowrap">
                 Why RentAll Platform
               </span>
