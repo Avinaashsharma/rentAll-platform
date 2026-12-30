@@ -106,6 +106,10 @@ itemSchema.pre('save', function (next) {
   next();
 });
 
+// Compound indexes for catalog filtering and default newest-first sorting
+itemSchema.index({ status: 1, createdAt: -1 });
+itemSchema.index({ category: 1, status: 1, createdAt: -1 });
+
 // Text index for fast full-text search across name, description, serialNumber
 itemSchema.index({ name: 'text', description: 'text', serialNumber: 'text' });
 

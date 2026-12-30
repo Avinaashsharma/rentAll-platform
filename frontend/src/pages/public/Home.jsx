@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ShieldCheck, Calendar, Zap, ArrowRight, Package, TrendingUp, Users, Search } from 'lucide-react';
 import { motion } from 'framer-motion';
 import BrandLogo from '../../components/ui/BrandLogo';
+import { prefetchDefaultCatalog } from '../../services/itemService';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30, scale: 0.98 },
@@ -70,6 +71,11 @@ const TypewriterText = ({ text }) => {
 };
 
 const Home = () => {
+  useEffect(() => {
+    // Warm the backend and prefetch the default catalog in parallel with /auth/me
+    prefetchDefaultCatalog();
+  }, []);
+
   return (
     <div className="relative overflow-hidden bg-slate-950 text-slate-100">
 
